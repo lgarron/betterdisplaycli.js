@@ -73,7 +73,7 @@ class SingleDisplay extends Device {
           return true;
         }
         case "off": {
-          return true;
+          return false;
         }
         default:
           throw new Error("Invalid value") as never;
