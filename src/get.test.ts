@@ -2,7 +2,8 @@ import { expect, spyOn, test } from "bun:test";
 import { stderr } from "node:process";
 import { getAllDevices } from "./get";
 
-stderr.isTTY = true;
+// Needed for `make prepublishOnly`(!)
+stderr.isTTY = false;
 
 const stderrMock = spyOn(stderr, "write");
 
@@ -11,9 +12,7 @@ test("getAllDevices", async () => {
     .length;
   expect(numConnected).toBeTypeOf("number");
   expect(stderrMock.mock.calls.slice(-2)).toEqual([
-    [
-      "\u001B[90m\u001B[1mbetterdisplaycli get --identifiers\u001B[22m\u001B[39m",
-    ],
+    ["betterdisplaycli get --identifiers"],
     ["\n"],
   ]);
 });
