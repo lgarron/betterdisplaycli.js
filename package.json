@@ -22,7 +22,7 @@
     "@cubing/dev-config": ">=0.8.3",
     "@types/bun": "^1.4.4",
     "bun-dx": "^0.1.4",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "files": [
     "./src/"
