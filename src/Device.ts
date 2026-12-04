@@ -10,7 +10,7 @@ import { isNotUndefined, ResolutionInfo } from "./ResolutionInfo";
 type BOOLEAN_SETTING = "connected" | "hiDPI" | "notch";
 type STRING_SETTING = "resolution";
 type FLOAT_SETTING = "brightness";
-type INTEGER_SETTING = "bit-depth" | "rotation";
+type INTEGER_SETTING = "bit-depth" | "rotation" | "refreshRate";
 
 export type NumberString = string;
 
@@ -253,6 +253,12 @@ class SingleDisplay extends Device {
         resolutionInfo.hiDPI !== currentResolution.hiDPI
       ) {
         args.push(`--hiDPI=${resolutionInfo.hiDPI ? "on" : "off"}`);
+      }
+      if (
+        isNotUndefined(resolutionInfo.refreshRate) &&
+        resolutionInfo.refreshRate !== currentResolution.refreshRate
+      ) {
+        args.push(`--refreshRate=${resolutionInfo.refreshRate}`);
       }
       if (
         isNotUndefined(resolutionInfo.notch) &&
